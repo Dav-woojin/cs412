@@ -7,6 +7,8 @@ from django.shortcuts import render
 from django.views.generic import ListView, DetailView
 from . models import Voter
 from datetime import date
+from django.contrib.auth.models import User
+from django.contrib.auth import login, authenticate
 
 import math
 import plotly

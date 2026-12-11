@@ -1,0 +1,46 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the bookings_all.html file, which is primarily responsible for the main calendar view -->
+
+{% extends 'project/base.html' %}
+
+{% block bookings_link %}{% endblock %}
+
+{% block content %}
+
+
+<h1>Book an appointment</h1>
+
+<div id="calendar"></div>
+
+<!-- this is Full Calendar, which is a JavaScript library that I looked up as an external/additional resource for this assignment
+     I wanted to make the main interaction of this app to be through a calendar view, and Full Calendar was a recommended choice -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<!-- the script src line above loads the actual fullcalendar library from a CDN or a content delivery network, 
+    and each part of the url string is responsible for this.  cdn.jsdelivr.net pulls from the cdn, npm is the package registry,
+    fullcalendar@6.1.15 specifies the actual fullcalendar library along the version that is being requested, index.global.min.js
+    is the file itself-->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // this waits for the content to load and for the calendar to actually be there
+  const calendar = new FullCalendar.Calendar(document.getElementById("calendar"), {
+    // this const calendar is the actual calendar object, all the parameters inside are now just settings for the calendar
+    initialView: "timeGridWeek",
+    headerToolbar: {
+      left: "prev,next today",
+      center: "title",
+      right: "dayGridMonth,timeGridWeek,timeGridDay",
+    },
+    slotMinTime: "09:00:00",
+    slotMaxTime: "17:00:00",
+    slotDuration: "00:30:00",
+    allDaySlot: false,
+    nowIndicator: true,
+    height: "auto",
+    dayMaxEvents: true, 
+    // has to get the events from event_feed, as a massive JSON object thats filled with the information we need for the calendar
+    events: "{% url 'event_feed' %}",
+  });
+  calendar.render();
+});
+</script>
+{% endblock %}

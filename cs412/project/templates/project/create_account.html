@@ -1,0 +1,18 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the create_account.html file, which is responsible for creating accounts-->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+<div class="card narrow">
+  <h1>Create an account</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Sign up</button>
+  </form>
+
+  <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

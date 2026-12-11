@@ -1,0 +1,25 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the login.html file, which just handles login-->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+<div class="card narrow">
+  <h1>Log in to your account</h1>
+
+  <form action="{% url 'login' %}" method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% if request.GET.next %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% else %}
+      <input type="hidden" name="next" value="{% url 'bookings_all' %}">
+    {% endif %}
+
+    <button type="submit" class="btn">Log in</button>
+  </form>
+
+  <p>New here? <a href="{% url 'create_user' %}">Create an account</a></p>
+</div>
+{% endblock %}

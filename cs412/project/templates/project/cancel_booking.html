@@ -1,0 +1,16 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the cancel_booking.html file, which is responsible for displaying/handling cancelling a booking a user has already made-->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+<div class="card narrow">
+  <h1>Cancel your appointment?</h1>
+  <p>{{ booking.service }} on {{ booking.time|date:"D, M j" }} at {{ booking.time|date:"g:i A" }}</p>
+  <form method="POST" class="row">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, cancel it</button>
+    <a class="btn btn-ghost" href="{% url 'profile' %}">Keep it</a>
+  </form>
+</div>
+{% endblock %}

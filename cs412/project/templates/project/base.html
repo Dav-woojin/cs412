@@ -1,0 +1,53 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the base.html file, used to provide navigation and load a css file for all pages -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Salon{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles_project.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+
+      {% block nav %}
+      <nav class="topnav">
+        <div class="nav-left">
+          {% block home_link %}<a class="btn btn-ghost" href="{% url 'home' %}">Home</a>{% endblock %}
+          {% block bookings_link %}<a class="btn btn-ghost" href="{% url 'bookings_all' %}">Book</a>{% endblock %}
+        </div>
+        <div class="nav-right">
+          {% if request.user.is_authenticated %}
+            
+            <a class="btn btn-ghost" href="{% url 'profile' %}">My bookings</a>
+            <form action="{% url 'logout' %}" method="POST">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline">Log out</button>
+            </form>
+          {% else %}
+            <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+            <a class="btn" href="{% url 'create_user' %}">Create an account</a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endblock %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Open daily 9:00 AM to 5:00 PM</div>
+  </footer>
+</body>
+</html>

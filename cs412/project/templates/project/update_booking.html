@@ -1,0 +1,57 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the update_booking.html file, which posts the form for updating the fields of bookings-->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+<div class="card narrow">
+  <h1>Book your appointment</h1>
+
+  <p class="meta">
+    {{ booking.time|date:"l, F j" }} at {{ booking.time|date:"g:i A" }}
+  </p>
+
+  {% if request.user.is_authenticated %}
+    <p class="notice">This booking will be saved to your account, <strong>{{ request.user.username }}</strong>.</p>
+  {% else %}
+    <p class="notice">
+      <a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to save this booking to your account,
+      or continue as a guest by entering your email below.
+    </p>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <p>
+      <label for="id_email">Email:</label>
+      <input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" required>
+      {{ form.email.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.service.id_for_label }}">Service:</label>
+      {{ form.service }}
+      {{ form.service.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.stylist.id_for_label }}">Stylist:</label>
+      {{ form.stylist }}
+      {{ form.stylist.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.booking_desc.id_for_label }}">Notes:</label>
+      {{ form.booking_desc }}
+      {{ form.booking_desc.errors }}
+    </p>
+
+    <div class="row">
+      <button type="submit" class="btn">Book</button>
+      <a class="btn btn-ghost" href="{% url 'bookings_all' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

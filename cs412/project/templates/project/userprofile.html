@@ -1,0 +1,28 @@
+<!-- David Chung, dwjchung@bu.edu -->
+<!-- this is the userprofile.html file, which is responsible for displaying accounts, showing their bookings, 
+     and providing the option to cancel their bookings-->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+<h1>{{ user.username }}'s bookings</h1>
+
+<div class="booking-list">
+  {% for b in bookings %}
+    <div class="card booking-item">
+      <div>
+        <div class="title">{{ b.service }}</div>
+        <div class="meta">
+          {{ b.time|date:"D, M j, Y" }} at {{ b.time|date:"g:i A" }}
+          · {{ b.stylist|default:"any stylist" }}
+        </div>
+      </div>
+      {% if b.is_booked %}
+        <a class="btn btn-outline" href="{% url 'cancel_booking' b.pk %}">Cancel</a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>You have no bookings yet. <a href="{% url 'bookings_all' %}">Book one</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}
