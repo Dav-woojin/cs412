@@ -8,6 +8,7 @@ from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     # basic url paths
+    path('', HomePage.as_view(), name = "home"),
     path('home', HomePage.as_view(), name = "home"),
     path('bookings', BookingListView.as_view(), name = "bookings_all"),
     path('booking/<int:pk>/update', UpdateBookingView.as_view(), name = "update_booking"),
